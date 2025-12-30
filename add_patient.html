@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Add Patient{% endblock %}
+
+{% block content %}
+<div class="flex justify-center mt-16">
+  <div class="bg-white p-8 rounded-xl shadow w-96">
+
+    <h2 class="text-2xl font-bold text-center mb-6">
+      Add Patient
+    </h2>
+
+    <!-- ✅ SINGLE FORM WITH VALIDATION -->
+    <form id="addPatientForm"
+          method="post"
+          action="{{ url_for('add_patient') }}"
+          onsubmit="return validateForm('addPatientForm')"
+          class="space-y-4">
+
+      <!-- Name -->
+      <input
+        type="text"
+        name="name"
+        placeholder="Patient Name"
+        required
+        class="w-full border rounded px-3 py-2">
+
+      <!-- Age -->
+      <input
+        type="number"
+        name="age"
+        placeholder="Age"
+        required
+        class="w-full border rounded px-3 py-2">
+
+      <!-- Gender -->
+      <select
+        name="gender"
+        required
+        class="w-full border rounded px-3 py-2">
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <!-- Submit -->
+      <button
+        class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700">
+        Add Patient
+      </button>
+
+    </form>
+
+    <div class="text-center mt-4">
+      <a href="{{ url_for('receptionist') }}" class="text-blue-600 hover:underline">
+        ← Back to Receptionist Dashboard
+      </a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

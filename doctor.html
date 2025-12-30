@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto mt-10">
+
+  <h2 class="text-3xl font-bold text-center mb-8">
+    Doctor Dashboard
+  </h2>
+
+  {% if patients %}
+    <div class="grid gap-4">
+      {% for p in patients %}
+        <div class="bg-white p-6 rounded-xl shadow flex justify-between items-center">
+
+          <div>
+            <p class="text-lg font-semibold">
+              {{ p.name }}
+            </p>
+            <p class="text-sm text-gray-600">
+              Age: {{ p.age }}
+            </p>
+          </div>
+
+          <a
+            href="{{ url_for('prescription', patient_id=p.id) }}"
+            class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+            Add Prescription
+          </a>
+
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-center text-gray-500">
+      No patients assigned.
+    </p>
+  {% endif %}
+
+  <div class="text-center mt-8">
+    <a href="{{ url_for('logout') }}"" class="text-red-600 hover:underline">
+      Logout
+    </a>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Patients List{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto mt-12">
+
+  <h2 class="text-3xl font-bold text-center mb-8">
+    Patients List
+  </h2>
+
+  <div class="bg-white rounded-xl shadow overflow-x-auto">
+
+    <table class="w-full border-collapse">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="p-3 text-left border">Name</th>
+          <th class="p-3 text-left border">Age</th>
+          <th class="p-3 text-left border">Gender</th>
+          <th class="p-3 text-left border">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for p in patients %}
+        <tr class="hover:bg-gray-50">
+          <td class="p-3 border">{{ p.name }}</td>
+          <td class="p-3 border">{{ p.age }}</td>
+          <td class="p-3 border">{{ p.gender }}</td>
+          <td class="p-3 border space-x-2">
+
+            <a
+              href="{{ url_for('generate_token', patient_id=p.id) }}"
+              class="inline-block bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700">
+              🎟 Token
+            </a>
+
+            <a
+              href="{{ url_for('billing', patient_id=p.id) }}"
+              class="inline-block bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700">
+              💳 Billing
+            </a>
+
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  </div>
+
+  <div class="text-center mt-6">
+    <a
+      href="{{ url_for('receptionist') }}"
+      class="text-blue-600 hover:underline">
+      ← Back to Receptionist Dashboard
+    </a>
+  </div>
+
+</div>
+{% endblock %}
